@@ -75,10 +75,9 @@ function NavBar({ session }) {
   return (
     <header className="site-header">
       <Link className="brand" to="/">
-        <span>Orbit</span><span className="brand-mark" aria-hidden="true" />
+        <span>Sidewalk</span><span className="brand-mark" aria-hidden="true" />
       </Link>
       <nav className="main-nav" aria-label="Primary navigation">
-        <NavLink to="/" className={({ isActive }) => isActive ? 'active' : ''}>Home</NavLink>
         <NavLink to="/discover" className={({ isActive }) => isActive ? 'active' : ''}>Discover</NavLink>
         <NavLink to="/account" className={({ isActive }) => isActive ? 'active' : ''}>Account</NavLink>
       </nav>
@@ -94,6 +93,7 @@ function PersonCard({ person, saved, onToggleSave }) {
   return (
     <article className="person-card">
       <div className="card-cover">
+        {person.profilePicture && <img className="person-cover-photo" src={person.profilePicture} alt={`${person.firstName} ${person.lastName}`} />}
         <span className="class-pill">Class of {person.graduationYear}</span>
         <span className="cover-initials">{initials}</span>
         <button className={`save-button ${saved ? 'is-saved' : ''}`} onClick={() => onToggleSave(person.id)} aria-label={saved ? 'Remove from saved' : 'Save profile'}>
@@ -356,7 +356,7 @@ function EditProfilePage({ people, onPersonUpdated, session }) {
   useEffect(() => {
     async function loadPersonForEditing() {
       try {
-        const response = await fetch(`${API_URL}/${id}`)
+        const response = await fetch(`${API_URL}/${id}`, { headers: session ? { Authorization: `Bearer ${session.access_token}` } : {} })
         if (!response.ok) throw new Error(`The profile returned ${response.status}.`)
         const apiPerson = await response.json()
         setPerson(apiPerson)
@@ -379,6 +379,7 @@ function EditProfilePage({ people, onPersonUpdated, session }) {
   }
   if (loadingProfile) return <main className="form-page page-width"><LoadingState /></main>
   if (profileError) return <main className="form-page page-width"><div className="message-card"><strong>Could not load this profile.</strong><p>{profileError}</p></div></main>
+  if (!session || (person.authUserId && person.authUserId !== session.user.id)) return <main className="form-page page-width"><div className="message-card"><strong>This is not your profile.</strong><p>Only the account owner can edit profile details.</p><Link className="text-link" to={`/people/${person.id}`}>Back to profile →</Link></div></main>
   return (
     <main className="form-page page-width">
       <div className="eyebrow">Update your orbit profile</div>
@@ -388,13 +389,15 @@ function EditProfilePage({ people, onPersonUpdated, session }) {
   )
 }
 function DiscoverPage({ people, loading, error, savedIds, onToggleSave, session }) {
-  const [query, setQuery] = useState('')
+  const location = useLocation()
+  const initialSearch = new URLSearchParams(location.search)
+  const [query, setQuery] = useState(() => initialSearch.get('q') || initialSearch.get('interest') || '')
   const [major, setMajor] = useState('all')
   const [graduationYear, setGraduationYear] = useState('all')
   const [availability, setAvailability] = useState('all')
   const [interest, setInterest] = useState('All')
   const filteredPeople = useMemo(() => people.filter((person) => {
-    const searchText = `${person.firstName} ${person.lastName} ${person.major} ${person.bio}`.toLowerCase()
+    const searchText = `${person.firstName} ${person.lastName} ${person.major} ${person.bio} ${profileInterests(person).join(' ')}`.toLowerCase()
     return searchText.includes(query.toLowerCase())
       && (major === 'all' || profileMajors(person).includes(major))
       && (graduationYear === 'all' || person.graduationYear === graduationYear)
@@ -446,6 +449,63 @@ function DiscoverPage({ people, loading, error, savedIds, onToggleSave, session 
           </div>
         </>}
         {!loading && !error && filteredPeople.length === 0 && <div className="empty-state"><span>◌</span><h3>{people.length === 0 ? 'No profiles are available yet.' : 'No one in that orbit yet.'}</h3><p>{people.length === 0 ? 'Create a profile to be the first person here.' : 'Try a different search or major.'}</p></div>}
+      </section>
+    </main>
+  )
+}
+const homeIntentOptions = [
+  ['all', 'Anything'],
+  ['Coding', 'A study partner'],
+  ['Coffee', 'A coffee-chat partner'],
+  ['Intramurals', 'An intramural teammate'],
+  ['Campus event', 'A campus-event buddy'],
+  ['Running', 'A running partner'],
+  ['Basketball', 'A basketball teammate'],
+  ['Yoga', 'A yoga buddy'],
+  ['Music', 'A concert or music partner'],
+  ['Study groups', 'A study-group partner'],
+]
+function HomePage({ people, loading, error, savedIds, onToggleSave, session }) {
+  const navigate = useNavigate()
+  const [intent, setIntent] = useState('all')
+  const [availability, setAvailability] = useState('all')
+  const [query, setQuery] = useState('')
+  const availabilities = [...new Set(people.map((person) => person.availability).filter(Boolean))]
+  const filteredPeople = useMemo(() => people.filter((person) => {
+    const searchable = `${person.firstName} ${person.lastName} ${person.major} ${person.bio} ${(person.interests || []).join(' ')}`.toLowerCase()
+    return searchable.includes(query.toLowerCase())
+      && (intent === 'all' || profileInterests(person).some((item) => item.toLowerCase().includes(intent.toLowerCase())))
+      && (availability === 'all' || person.availability === availability)
+  }).slice(0, 4), [people, query, intent, availability])
+  function searchDirectory(event) {
+    event.preventDefault()
+    const params = new URLSearchParams()
+    if (query.trim()) params.set('q', query.trim())
+    if (intent !== 'all') params.set('interest', intent)
+    if (availability !== 'all') params.set('availability', availability)
+    navigate(`/discover${params.toString() ? `?${params.toString()}` : ''}`)
+  }
+  return (
+    <main className="sidewalk-home">
+      <section className="sidewalk-hero page-width">
+        <div className="eyebrow">A campus full of possibilities</div>
+        <h1>Find Northwestern students to study, play, and explore campus with.</h1>
+        <p>A student directory for study partners, coffee chats, intramurals, and more.</p>
+        <form className="sidewalk-search" onSubmit={searchDirectory}>
+          <label className="sidewalk-search-field"><span>♧</span><span><small>I’m looking for</small><select value={intent} onChange={(event) => setIntent(event.target.value)}><option value="all">Anything</option>{homeIntentOptions.slice(1).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></span></label>
+          <label className="sidewalk-search-field"><span>⌖</span><span><small>Around</small><select defaultValue="On campus"><option>On campus</option><option>Near campus</option><option>Anywhere</option></select></span></label>
+          <label className="sidewalk-search-field"><span>□</span><span><small>When</small><select value={availability} onChange={(event) => setAvailability(event.target.value)}><option value="all">Any time</option>{availabilities.map((item) => <option key={item} value={item}>{item}</option>)}</select></span></label>
+          <label className="sidewalk-query"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, major, or interest" aria-label="Search by name, major, or interest" /></label>
+          <button className="sidewalk-search-button" type="submit">Search</button>
+        </form>
+        {!session && <p className="sidewalk-login-note"><Link to="/login">Log in</Link> to see the Northwestern directory and create your profile.</p>}
+      </section>
+      <section className="sidewalk-results page-width">
+        <div className="section-heading"><h2>Discover students</h2><Link className="text-link" to="/discover">See everyone ↗</Link></div>
+        {loading && <LoadingState />}
+        {!loading && error && <div className="message-card"><strong>The directory is ready after login.</strong><p>{error}</p></div>}
+        {!loading && !error && filteredPeople.length > 0 && <div className="people-grid">{filteredPeople.map((person) => <PersonCard key={person.id} person={person} saved={savedIds.includes(person.id)} onToggleSave={onToggleSave} />)}</div>}
+        {!loading && !error && people.length === 0 && <div className="message-card"><strong>Your campus directory is waiting for you.</strong><p>Create a profile to be the first person people can meet here.</p><Link className="button-link" to={session ? '/create' : '/login'}>{session ? 'Create a profile' : 'Log in to get started'}</Link></div>}
       </section>
     </main>
   )
@@ -513,7 +573,7 @@ function LandingPage() {
     </main>
   )
 }
-function ProfilePage({ people, savedIds, onToggleSave, onPersonDeleted }) {
+function ProfilePage({ people, savedIds, onToggleSave, onPersonDeleted, session }) {
   const { id } = useParams()
   const navigate = useNavigate()
   const [person, setPerson] = useState(() => people.find((item) => String(item.id) === String(id)) || null)
@@ -548,7 +608,7 @@ function ProfilePage({ people, savedIds, onToggleSave, onPersonDeleted }) {
     if (!reallyDelete) return
     setDeleting(true)
     try {
-      const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' })
+      const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE', headers: session ? { Authorization: `Bearer ${session.access_token}` } : {} })
       if (!response.ok) throw new Error(`The delete request returned ${response.status}.`)
       onPersonDeleted(id)
       navigate('/discover')
@@ -569,6 +629,7 @@ function ProfilePage({ people, savedIds, onToggleSave, onPersonDeleted }) {
     )
   }
   const saved = savedIds.includes(person.id)
+  const isOwner = Boolean(session && person.authUserId && person.authUserId === session.user.id)
   const interests = profileInterests(person)
   return (
     <main className="profile-page page-width">
@@ -587,10 +648,10 @@ function ProfilePage({ people, savedIds, onToggleSave, onPersonDeleted }) {
             <a className="button-link" href={`mailto:${person.email}`}>◌ &nbsp; Let’s connect</a>
       <button className={`button-link button-quiet ${saved ? 'button-saved' : ''}`} onClick={() => onToggleSave(person.id)}><BookmarkIcon filled={saved} /> {saved ? 'Saved' : 'Save profile'}</button>
           </div>
-          <div className="profile-management">
+          {isOwner && <div className="profile-management">
             <Link className="text-link" to={`/people/${person.id}/edit`}>Edit profile</Link>
             <button className="delete-link" onClick={deleteThisPerson} disabled={deleting}>{deleting ? 'Deleting…' : 'Delete profile'}</button>
-          </div>
+          </div>}
           {interests.length > 0 && <div className="common-line">
             <strong>Interests</strong>
             <span>{interests.length} listed</span>
@@ -664,8 +725,9 @@ function AboutPage() {
     </main>
   )
 }
-function AccountPage({ session, authReady, people }) {
+function AccountPage({ session, authReady, people, savedIds, onToggleSave }) {
   const navigate = useNavigate()
+  const [tab, setTab] = useState('profile')
   if (!authReady) return <main className="page-width account-page"><div className="loading-state"><span className="spinner" />Loading your account…</div></main>
   if (!session) {
     return (
@@ -694,18 +756,22 @@ function AccountPage({ session, authReady, people }) {
           <span className="account-status"><i />Account active</span>
         </div>
       </section>
-      <section className="account-card account-profile-card">
+      <div className="account-tabs" role="tablist" aria-label="Account sections">
+        <button className={tab === 'profile' ? 'active' : ''} onClick={() => setTab('profile')} role="tab">Profile</button>
+        <button className={tab === 'saved' ? 'active' : ''} onClick={() => setTab('saved')} role="tab">Saved</button>
+      </div>
+      {tab === 'profile' ? <section className="account-card account-profile-card">
         <div>
           <span className="account-label">Your profile</span>
           <h2>{profile ? `${profile.firstName} ${profile.lastName}` : 'No profile yet'}</h2>
           <p>{profile ? profile.major || 'Northwestern student' : 'Create one profile to join the Orbit directory.'}</p>
         </div>
         {profile ? (
-          <Link className="button-link account-action" to={`/people/${profile.id}`}>View profile</Link>
+          <div className="account-actions"><Link className="button-link account-action" to={`/people/${profile.id}`}>View profile</Link><Link className="button-link button-quiet account-action" to={`/people/${profile.id}/edit`}>Edit profile</Link></div>
         ) : (
           <Link className="button-link account-action" to="/create">Create profile</Link>
         )}
-      </section>
+      </section> : <section className="account-saved-panel"><h2>Saved people</h2><p className="page-intro">People you wanted to come back to.</p>{savedIds.length ? <div className="people-grid">{people.filter((person) => savedIds.includes(person.id)).map((person) => <PersonCard key={person.id} person={person} saved onToggleSave={onToggleSave} />)}</div> : <div className="message-card"><strong>No saved profiles yet.</strong><p>Save someone from Discover and they will appear here.</p><Link className="text-link" to="/discover">Browse students →</Link></div>}</section>}
       <button className="account-logout" type="button" onClick={logout}>Log out</button>
     </main>
   )
@@ -785,17 +851,17 @@ function App() {
   function removePersonFromDirectory(personId) {
     setPeople((currentPeople) => currentPeople.filter((person) => String(person.id) !== String(personId)))
   }
-  if (location.pathname === '/' || location.pathname === '/assignment-3') return <Assignment3Page session={session} />
+  if (location.pathname === '/assignment-3') return <Assignment3Page session={session} />
   return (
     <div className="app-shell">
       <NavBar session={session} />
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<HomePage people={people} loading={!authReady || loading} error={error} savedIds={savedIds} onToggleSave={toggleSave} session={session} />} />
         <Route path="/login" element={authReady && session ? <Navigate to="/discover" replace /> : <LoginPage />} />
-        <Route path="/account" element={<AccountPage session={session} authReady={authReady} people={people} />} />
+        <Route path="/account" element={<AccountPage session={session} authReady={authReady} people={people} savedIds={savedIds} onToggleSave={toggleSave} />} />
         <Route path="/discover" element={<DiscoverPage people={people} loading={!authReady || loading} error={error} savedIds={savedIds} onToggleSave={toggleSave} session={session} />} />
         <Route path="/create" element={<CreateProfilePage onPersonCreated={addPersonToDirectory} session={session} authReady={authReady} people={people} peopleLoading={!authReady || loading} />} />
-        <Route path="/people/:id" element={<ProfilePage people={people} savedIds={savedIds} onToggleSave={toggleSave} onPersonDeleted={removePersonFromDirectory} />} />
+        <Route path="/people/:id" element={<ProfilePage people={people} savedIds={savedIds} onToggleSave={toggleSave} onPersonDeleted={removePersonFromDirectory} session={session} />} />
         <Route path="/people/:id/edit" element={<EditProfilePage people={people} onPersonUpdated={replacePersonInDirectory} session={session} />} />
         <Route path="/saved" element={<SavedPage people={people} savedIds={savedIds} onToggleSave={toggleSave} />} />
         <Route path="/about" element={<AboutPage />} />

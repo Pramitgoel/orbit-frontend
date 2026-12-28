@@ -5,6 +5,7 @@ import App from './App'
 import './App.css'
 import './OrbitLayout.css'
 import './Assignment3.css'
+import './Sidewalk.css'
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
