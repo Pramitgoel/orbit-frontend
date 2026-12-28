@@ -494,14 +494,14 @@ function HomePage({ people, loading, error, savedIds, onToggleSave, session }) {
         <form className="sidewalk-search" onSubmit={searchDirectory}>
           <label className="sidewalk-search-field"><span>♧</span><span><small>I’m looking for</small><select value={intent} onChange={(event) => setIntent(event.target.value)}><option value="all">Anything</option>{homeIntentOptions.slice(1).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></span></label>
           <label className="sidewalk-search-field"><span>⌖</span><span><small>Around</small><select defaultValue="On campus"><option>On campus</option><option>Near campus</option><option>Anywhere</option></select></span></label>
-          <label className="sidewalk-search-field"><span>□</span><span><small>When</small><select value={availability} onChange={(event) => setAvailability(event.target.value)}><option value="all">Any time</option>{availabilities.map((item) => <option key={item} value={item}>{item}</option>)}</select></span></label>
+          <label className="sidewalk-search-field"><span>◷</span><span><small>When</small><select value={availability} onChange={(event) => setAvailability(event.target.value)}><option value="all">Any time</option>{availabilities.map((item) => <option key={item} value={item}>{item}</option>)}</select></span></label>
           <label className="sidewalk-query"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, major, or interest" aria-label="Search by name, major, or interest" /></label>
           <button className="sidewalk-search-button" type="submit">Search</button>
         </form>
         {!session && <p className="sidewalk-login-note"><Link to="/login">Log in</Link> to see the Northwestern directory and create your profile.</p>}
       </section>
       <section className="sidewalk-results page-width">
-        <div className="section-heading"><h2>Discover students</h2><Link className="text-link" to="/discover">See everyone ↗</Link></div>
+        <div className="section-heading"><div><h2>A few people you could meet</h2><p className="preview-note">Study partners, teammates, coffee-chat buddies, and many more.</p></div><Link className="text-link" to="/discover">Explore everyone ↗</Link></div>
         {loading && <LoadingState />}
         {!loading && error && <div className="message-card"><strong>The directory is ready after login.</strong><p>{error}</p></div>}
         {!loading && !error && filteredPeople.length > 0 && <div className="people-grid">{filteredPeople.map((person) => <PersonCard key={person.id} person={person} saved={savedIds.includes(person.id)} onToggleSave={onToggleSave} />)}</div>}
