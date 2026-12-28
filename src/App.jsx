@@ -471,7 +471,12 @@ function HomePage({ people, loading, error, savedIds, onToggleSave, session }) {
   const [availability, setAvailability] = useState('all')
   const [query, setQuery] = useState('')
   const availabilities = [...new Set(people.map((person) => person.availability).filter(Boolean))]
-  const previewPeople = people.slice(0, 4)
+  const filteredPeople = useMemo(() => people.filter((person) => {
+    const searchable = `${person.firstName} ${person.lastName} ${person.major} ${person.bio} ${(person.interests || []).join(' ')}`.toLowerCase()
+    return searchable.includes(query.toLowerCase())
+      && (intent === 'all' || profileInterests(person).some((item) => item.toLowerCase().includes(intent.toLowerCase())))
+      && (availability === 'all' || person.availability === availability)
+  }).slice(0, 4), [people, query, intent, availability])
   function searchDirectory(event) {
     event.preventDefault()
     const params = new URLSearchParams()
@@ -499,7 +504,7 @@ function HomePage({ people, loading, error, savedIds, onToggleSave, session }) {
         <div className="section-heading"><div><h2>A few people you could meet</h2><p className="preview-note">Study partners, teammates, coffee-chat buddies, and many more.</p></div><Link className="text-link" to="/discover">Explore everyone ↗</Link></div>
         {loading && <LoadingState />}
         {!loading && error && <div className="message-card"><strong>The directory is ready after login.</strong><p>{error}</p></div>}
-        {!loading && !error && previewPeople.length > 0 && <div className="people-grid">{previewPeople.map((person) => <PersonCard key={person.id} person={person} saved={savedIds.includes(person.id)} onToggleSave={onToggleSave} />)}</div>}
+        {!loading && !error && filteredPeople.length > 0 && <div className="people-grid">{filteredPeople.map((person) => <PersonCard key={person.id} person={person} saved={savedIds.includes(person.id)} onToggleSave={onToggleSave} />)}</div>}
         {!loading && !error && people.length === 0 && <div className="message-card"><strong>Your campus directory is waiting for you.</strong><p>Create a profile to be the first person people can meet here.</p><Link className="button-link" to={session ? '/create' : '/login'}>{session ? 'Create a profile' : 'Log in to get started'}</Link></div>}
       </section>
     </main>
