@@ -206,6 +206,16 @@ a { color: inherit; text-decoration: none; }
   font-size: 14px;
   font-weight: 400;
 }
+.profile-form input[type='file'] {
+  padding: 10px;
+}
+.profile-photo-preview {
+  width: 96px;
+  height: 96px;
+  margin-top: 4px;
+  border-radius: 14px;
+  object-fit: cover;
+}
 .profile-form textarea {
   min-height: 120px;
   resize: vertical;

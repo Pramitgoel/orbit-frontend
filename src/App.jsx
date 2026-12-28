@@ -216,6 +216,13 @@ function ProfileForm({ oldPerson, buttonText, onFinished, session }) {
         : [...current.interests, interest],
     }))
   }
+  function handlePhotoChange(event) {
+    const file = event.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => setFormValues((current) => ({ ...current, profilePictureUrl: String(reader.result || '') }))
+    reader.readAsDataURL(file)
+  }
   async function handleSubmit(event) {
     event.preventDefault()
     setSaving(true)
@@ -278,10 +285,11 @@ function ProfileForm({ oldPerson, buttonText, onFinished, session }) {
             <option>Mornings</option>
           </select>
         </label>
-        <label>
-          Profile image URL
-          <input name="profilePictureUrl" value={formValues.profilePictureUrl} onChange={handleInputChange} placeholder="https://..." />
-        </label>
+          <label>
+            Upload a photo of yourself
+            <input name="profilePhoto" type="file" accept="image/*" onChange={handlePhotoChange} />
+            {formValues.profilePictureUrl && <img className="profile-photo-preview" src={formValues.profilePictureUrl} alt="Selected profile preview" />}
+          </label>
       </div>
       <label className="wide-form-field">
         A little about you
