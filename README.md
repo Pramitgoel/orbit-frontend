@@ -2,7 +2,7 @@
 
 Orbit is a social connections website for Northwestern students where they can create a profile and find other people who have similar interests, majors, or activities.
 
-This is the React frontend for my DISC assignments. I built the first version from the Orbit design and then added multiple pages, routing, API requests, and Supabase login.
+This is the React frontend for the Orbit DISC assignments. It contains the final website, routing, API requests, profile management, and Supabase login.
 
 ## What the website includes
 
@@ -37,8 +37,6 @@ For the API connection, the frontend uses `fetch` to request profile data and to
 /saved         Saved profiles
 /about         About the project
 ```
-
-The earlier Assignment 3 practice page is still available at `/assignment-3`.
 
 ## Running the frontend locally
 
@@ -84,14 +82,6 @@ One challenge was connecting the frontend to the backend while keeping the API U
 
 I also had to make sure that saved profiles stayed in the browser after moving between pages. I used local storage for this because saved profiles are meant to be private to the current browser.
 
-## Assignments 3–7
+## Assignments 1–7
 
-The frontend work for Assignments 3–7 is kept in this repository.
-
-Assignments 3 and 4 added the React interface, components, routes, and API fetching.
-
-Assignment 5 connected the profile pages and forms to the Orbit users API.
-
-Assignment 6 added Supabase login and protected profile loading.
-
-Assignment 7 was used to check the final frontend and backend integration and keep the work together in the main branches.
+This repository contains the final frontend implementation for Assignments 1–7: the interface, routes, directory search and filters, profile CRUD, saved profiles, authentication, and protected frontend/API integration.

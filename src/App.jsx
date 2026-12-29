@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import Assignment3Page from './Assignment3'
 import { supabase } from './supabaseClient'
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/users'
@@ -720,7 +720,6 @@ function AccountPage({ session, authReady, people }) {
   )
 }
 function App() {
-  const location = useLocation()
   const [people, setPeople] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -794,12 +793,12 @@ function App() {
   function removePersonFromDirectory(personId) {
     setPeople((currentPeople) => currentPeople.filter((person) => String(person.id) !== String(personId)))
   }
-  if (location.pathname === '/' || location.pathname === '/assignment-3') return <Assignment3Page session={session} />
   return (
     <div className="app-shell">
       <NavBar session={session} />
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/assignment-3" element={<Assignment3Page session={session} />} />
         <Route path="/login" element={authReady && session ? <Navigate to="/discover" replace /> : <LoginPage />} />
         <Route path="/account" element={<AccountPage session={session} authReady={authReady} people={people} />} />
         <Route path="/discover" element={<ProfileRequiredRoute session={session} authReady={authReady} people={people} peopleLoading={loading}><DiscoverPage people={people} loading={!authReady || loading} error={error} savedIds={savedIds} onToggleSave={toggleSave} session={session} /></ProfileRequiredRoute>} />
