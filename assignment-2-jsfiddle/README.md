@@ -2,11 +2,11 @@
 
 This is the self-contained browser demo for the Sidewalk assignment. It has no build step and uses static sample data so it can be pasted directly into JSFiddle.
 
-1. Paste only `<div id="app"></div>` into the HTML panel. The full `index.html` is a standalone browser wrapper and links the other two local files.
-2. Paste `styles.css` into the CSS panel.
-3. Paste `script.js` into the JavaScript panel.
+1. Paste the entire contents of `index.html` into JSFiddle’s HTML panel. This is the exact Sidewalk page markup.
+2. Paste the entire contents of `styles.css` into the CSS panel. It is extracted directly from the local Sidewalk page.
+3. Paste the entire contents of `script.js` into the JavaScript panel. It is the matching page JavaScript.
 
-The demo includes Home, Explore, profile details, saved profiles, account, and create/edit profile views. It also includes the required email check: logging in with an email that already has a saved profile goes directly to Explore; a new email goes to Create Profile with that email pre-filled. Logging out clears only the current session, so the same email can reuse its saved profile later. Profile records are stored in the browser's local storage for this standalone demo. Navigation uses the URL hash, so it works without a server or external framework.
+This is now a direct HTML/CSS/JavaScript split of `/Users/pramitgoel/Documents/Codex/sidewalk-site.html`, so the layout, typography, spacing, cards, filters, account page, and profile flow match the local page. The three campus-place images use local `sidewalk-assets/...` paths; JSFiddle cannot read files from your Mac, so upload those images to a public host and replace those three `src` values if you want those thumbnails to appear there too.
 
 The updated JSFiddle flow is:
 

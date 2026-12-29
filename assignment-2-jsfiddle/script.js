@@ -1,116 +1,44 @@
-const photos = [
-  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80'
-];
-
 const profiles = [
-  { id: 1, name: 'Maya Chen', major: 'Computer Science', year: '2026', availability: 'Free this week', bio: 'Looking for someone to trade study playlists with and explore new coffee spots.', interests: ['Algorithms', 'Running', 'Coffee'], photo: photos[0] },
-  { id: 2, name: 'Ethan Brooks', major: 'Economics', year: '2027', availability: 'Weekday evenings', bio: 'Down for intramurals, markets, or a focused study session at Mudd.', interests: ['Markets', 'Basketball', 'Study groups'], photo: photos[1] },
-  { id: 3, name: 'Priya Shah', major: 'Biology', year: '2026', availability: 'Flexible', bio: 'Always happy to meet a new gym buddy or try a new restaurant.', interests: ['Pre-med', 'Gym', 'Restaurants'], photo: photos[2] },
-  { id: 4, name: 'Daniel Park', major: 'Mechanical Engineering', year: '2027', availability: 'This weekend', bio: 'I like design, building things, and low-key campus events.', interests: ['Design', 'Intramurals', 'Campus events'], photo: photos[3] }
+  { name:'Maya Chen', major:'Computer Science', year:'2026', availability:'Free this week', tags:['Algorithms','Running'], image:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=84', kind:'Coding' },
+  { name:'Ethan Brooks', major:'Economics', year:'2027', availability:'Weekday evenings', tags:['Markets','Basketball'], image:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=84', kind:'Intramurals' },
+  { name:'Priya Shah', major:'Biology', year:'2026', availability:'Flexible', tags:['Pre-med','Coffee'], image:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=84', kind:'Coffee' },
+  { name:'Daniel Park', major:'Mechanical Engineering', year:'2027', availability:'This weekend', tags:['Design','Intramurals'], image:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=84', kind:'Intramurals' },
+  { name:'Emma Lewis', major:'Psychology', year:'2026', availability:'Afternoons', tags:['Mental health','Yoga'], image:'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=84', kind:'Coffee' },
+  { name:'Kevin Liu', major:'Data Science', year:'2027', availability:'Evenings', tags:['AI/ML','Study groups'], image:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=84', kind:'Coding' },
+  { name:'Sofia Ramos', major:'Political Science', year:'2026', availability:'This week', tags:['Policy','Campus events'], image:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=84', kind:'Campus event' },
+  { name:'Jack Miller', major:'Bienen Music', year:'2027', availability:'Flexible', tags:['Music','Coffee'], image:'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=700&q=84', kind:'Coffee' }
 ];
+const screens=[...document.querySelectorAll('.screen')];
+let loggedIn=sessionStorage.getItem('sidewalk-logged-in')!=='false';
+let profileCreated=sessionStorage.getItem('sidewalk-profile-created')==='true';
+const savedProfiles=JSON.parse(localStorage.getItem('sidewalk-profiles')||'{}');
+function showScreen(id){if((id==='discover'||id==='edit')&&!loggedIn)id='account';screens.forEach(screen=>screen.classList.toggle('active',screen.id===id));document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListener('click',()=>showScreen(button.dataset.screen)));
+const loginEmail=document.createElement('input');loginEmail.className='login-email';loginEmail.id='login-email';loginEmail.type='email';loginEmail.placeholder='Enter your email';loginEmail.setAttribute('aria-label','Email address');loginEmail.hidden=true;document.querySelector('#create-profile-button').parentElement.insertBefore(loginEmail,document.querySelector('#login-button'));
+if(!loggedIn){document.querySelector('#create-profile-button').hidden=true;loginEmail.hidden=false;document.querySelector('#login-button').hidden=false;document.querySelector('#logout-button').hidden=true;}
+let uploadedProfilePhoto=sessionStorage.getItem('sidewalk-profile-photo')||'';
+const photoInput=document.querySelector('#profile-photo-file'); const photoPreview=document.querySelector('#profile-photo-preview');
+if(uploadedProfilePhoto){photoPreview.src=uploadedProfilePhoto;photoPreview.classList.add('visible');}
+document.querySelector('.account-avatar').textContent='P';
+if(uploadedProfilePhoto){const avatar=document.querySelector('.account-avatar');avatar.textContent='';avatar.style.backgroundImage=`url(${uploadedProfilePhoto})`;avatar.style.backgroundSize='cover';avatar.style.backgroundPosition='center';}
+photoInput.addEventListener('change',event=>{const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{uploadedProfilePhoto=reader.result;sessionStorage.setItem('sidewalk-profile-photo',uploadedProfilePhoto);photoPreview.src=uploadedProfilePhoto;photoPreview.classList.add('visible');};reader.readAsDataURL(file);});
+const editInterests=['Playlists','Concerts','Guitar','Piano','Music production','Coffee','Cooking','Baking','Restaurants','Brunch','Gym','Running','Sports','Volleyball','Yoga','Hiking','Coding','Technology','Side projects','Travel','Exploring Chicago','Study groups','Research','Volunteering'];
+document.querySelector('#interest-choice-grid').innerHTML=editInterests.map(interest=>`<button class="interest-choice" type="button" data-interest-choice="${interest}">${interest}</button>`).join('');
+document.querySelectorAll('[data-interest-choice]').forEach(button=>button.addEventListener('click',()=>button.classList.toggle('selected')));
+document.querySelector('#edit-form').addEventListener('submit',event=>{event.preventDefault();profileCreated=true;sessionStorage.setItem('sidewalk-profile-created','true');const formData=new FormData(event.currentTarget);const firstName=(formData.get('firstName')||'P').toString().trim();const email=(formData.get('email')||'').toString().trim().toLowerCase();savedProfiles[email]={firstName,photo:uploadedProfilePhoto};localStorage.setItem('sidewalk-profiles',JSON.stringify(savedProfiles));sessionStorage.setItem('sidewalk-profile-name',firstName);const initial=firstName.charAt(0).toUpperCase()||'P';const avatar=document.querySelector('.account-avatar');avatar.textContent=initial;if(uploadedProfilePhoto){avatar.textContent='';avatar.style.backgroundImage=`url(${uploadedProfilePhoto})`;avatar.style.backgroundSize='cover';avatar.style.backgroundPosition='center';}document.querySelector('.preview-avatar').textContent=initial;document.querySelector('#account-copy').textContent='Your profile is complete. You can edit your details any time.';document.querySelector('#profile-preview-title').textContent=`${firstName}'s profile is ready`;document.querySelector('#profile-preview-copy').textContent='Your profile is now ready to appear in Explore. You can edit these details any time.';document.querySelector('.profile-preview-card .account-label').textContent='Profile ready';document.querySelector('#profile-preview-action').textContent='Edit profile';showScreen('account');});
+document.querySelector('[data-logout]').addEventListener('click',()=>{loggedIn=false;sessionStorage.setItem('sidewalk-logged-in','false');const savedName=sessionStorage.getItem('sidewalk-profile-name')||'your';document.querySelector('#profile-preview-title').textContent=profileCreated?`${savedName}'s profile is saved`:'Log in to create your profile';document.querySelector('#profile-preview-copy').textContent=profileCreated?'Your saved profile will be reused when you log in again.':'Log in first, then create the required profile before entering Explore.';document.querySelector('.profile-preview-card .account-label').textContent=profileCreated?'Profile saved':'Signed out';document.querySelector('#account-status-label').textContent='Signed out';document.querySelector('#account-title').textContent='You are logged out';document.querySelector('#account-copy').textContent=profileCreated?'Log in again to reuse your saved profile.':'Log in to continue. A profile is required before you can explore students.';document.querySelector('#create-profile-button').hidden=true;loginEmail.hidden=false;document.querySelector('#login-button').hidden=false;document.querySelector('#logout-button').hidden=true;document.querySelector('#profile-preview-action').textContent='Log in';showScreen('account');});
+document.querySelector('[data-login]').addEventListener('click',()=>{const email=loginEmail.value.trim().toLowerCase();if(!email){loginEmail.focus();return;}const savedProfile=savedProfiles[email];loggedIn=true;sessionStorage.setItem('sidewalk-logged-in','true');sessionStorage.setItem('sidewalk-profile-email',email);document.querySelector('#account-status-label').textContent='Signed in';document.querySelector('#account-title').textContent='Your account';document.querySelector('#create-profile-button').hidden=true;loginEmail.hidden=true;document.querySelector('#login-button').hidden=true;document.querySelector('#logout-button').hidden=false;if(savedProfile){profileCreated=true;sessionStorage.setItem('sidewalk-profile-created','true');sessionStorage.setItem('sidewalk-profile-name',savedProfile.firstName);uploadedProfilePhoto=savedProfile.photo||'';if(uploadedProfilePhoto){const avatar=document.querySelector('.account-avatar');avatar.textContent='';avatar.style.backgroundImage=`url(${uploadedProfilePhoto})`;avatar.style.backgroundSize='cover';avatar.style.backgroundPosition='center';photoPreview.src=uploadedProfilePhoto;photoPreview.classList.add('visible');}document.querySelector('#account-copy').textContent='Your saved profile is ready to reuse.';document.querySelector('.profile-preview-card .account-label').textContent='Profile ready';document.querySelector('#profile-preview-title').textContent=`${savedProfile.firstName}'s profile is ready`;document.querySelector('#profile-preview-copy').textContent='Your saved profile is ready to appear in Explore.';document.querySelector('#profile-preview-action').textContent='Edit profile';showScreen('discover');}else{profileCreated=false;sessionStorage.removeItem('sidewalk-profile-created');document.querySelector('#account-copy').textContent='No profile is linked to this email yet.';document.querySelector('.profile-preview-card .account-label').textContent='Create profile';document.querySelector('#profile-preview-title').textContent='Create your profile';document.querySelector('#profile-preview-copy').textContent='This is your first login. Add your details before entering Explore.';document.querySelector('#profile-preview-action').textContent='Complete profile';document.querySelector('#edit-form').reset();document.querySelector('#edit-form [name="email"]').value=email;showScreen('edit');}});
+document.querySelectorAll('[data-account-tab]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-account-tab]').forEach(tab=>tab.classList.toggle('active',tab===button));document.querySelectorAll('[data-account-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.accountPanel===button.dataset.accountTab));}));
+function card(profile){return `<article class="person-card" data-name="${profile.name}" data-major="${profile.major}" data-year="${profile.year}" data-kind="${profile.kind}"><button class="save" aria-label="Save ${profile.name}">♡</button><img class="person-photo" src="${profile.image}" alt="${profile.name}"><div class="person-body"><h3>${profile.name}</h3><p>${profile.major}<br>Class of ${profile.year}</p><span class="availability"><i></i>${profile.availability}</span><div class="tags">${profile.tags.map(tag=>`<span class="tag">${tag}</span>`).join('')}</div></div></article>`}
+document.querySelector('#home-people').innerHTML=profiles.slice(0,4).map(card).join(''); document.querySelector('#discover-people').innerHTML=profiles.map(card).join('');
+function bindSaves(){document.querySelectorAll('.save').forEach(button=>button.addEventListener('click',()=>{button.classList.toggle('saved');button.textContent=button.classList.contains('saved')?'♥':'♡';}));} bindSaves();
+document.querySelectorAll('.category').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.category').forEach(item=>item.classList.remove('active'));button.classList.add('active');const kind=button.dataset.category;document.querySelectorAll('#home-people .person-card').forEach(card=>card.style.display=kind==='all'||card.dataset.kind===kind?'':'none');}));
+const homeFields=document.querySelectorAll('#home .search-field'); const interests=[...new Set(profiles.flatMap(profile=>[profile.kind,...profile.tags]))]; const availability=[...new Set(profiles.map(profile=>profile.availability))]; homeFields[0].innerHTML=`<span>♧</span><div><small>I’m looking for</small><select id="home-kind" aria-label="What are you looking for?"><option value="all">Anything</option>${interests.map(interest=>`<option value="${interest}">${interest}</option>`).join('')}</select></div>`; homeFields[1].innerHTML='<span>⌖</span><div><small>Around</small><select id="home-place" aria-label="Where are you looking?"><option>On campus</option><option>Near campus</option><option>Anywhere</option></select></div>'; homeFields[2].innerHTML=`<span>◷</span><div><small>When</small><select id="home-availability" aria-label="When are you available?"><option value="all">Any time</option>${availability.map(time=>`<option value="${time}">${time}</option>`).join('')}</select></div>`;
+const intentOptions=[['all','Anything'],['Coding','Study partner'],['Coffee','Coffee chat partner'],['Intramurals','Intramural teammate'],['Campus event','Campus event buddy'],['Running','Running partner'],['Basketball','Basketball teammate'],['Yoga','Yoga buddy'],['Music','Concert or music partner'],['Study groups','Study group partner']]; document.querySelector('#home-kind').innerHTML=intentOptions.map(([value,label])=>`<option value="${value}">${label}</option>`).join('');
+function filterHome(){const interest=document.querySelector('#home-kind').value;const time=document.querySelector('#home-availability').value;document.querySelectorAll('#home-people .person-card').forEach(card=>{const matchesInterest=interest==='all'||card.textContent.toLowerCase().includes(interest.toLowerCase());card.style.display=matchesInterest&&(time==='all'||card.querySelector('.availability').textContent.trim()===time)?'':'none';});}
+// Home criteria are selections only. They are applied after Search opens Explore.
+const homeSearch=document.querySelector('#home .search-button'); homeSearch.addEventListener('click',()=>{const kind=document.querySelector('#home-kind').value;document.querySelector('#discover-search').value=kind==='all'?'':kind;showScreen('discover');if(profileCreated)filterDiscover();});
+const search=document.querySelector('#discover-search'), interest=document.querySelector('#interest-filter'), major=document.querySelector('#major-filter'), year=document.querySelector('#year-filter');
+function filterDiscover(){const query=search.value.toLowerCase();document.querySelectorAll('#discover-people .person-card').forEach(card=>{const content=card.textContent.toLowerCase();const okay=content.includes(query)&&(interest.value==='all'||card.dataset.kind===interest.value)&&(major.value==='all'||card.dataset.major===major.value)&&(year.value==='all'||card.dataset.year===year.value);card.style.display=okay?'':'none';});}
+[search,interest,major,year].forEach(control=>control.addEventListener('input',filterDiscover));
 
-const interests = ['Coding', 'Algorithms', 'Running', 'Intramurals', 'Markets', 'Basketball', 'Coffee', 'Pre-med', 'Design', 'Mental health', 'Yoga', 'AI/ML', 'Study groups', 'Campus events', 'Music', 'Gym', 'Restaurants'];
-const state = { search: 'Anything', around: 'On campus', when: 'Any time', saved: new Set(), accountTab: 'profile', selectedInterests: [], sessionEmail: sessionStorage.getItem('sidewalk-session-email') || '', pendingEmail: '' };
-const profileRecords = JSON.parse(localStorage.getItem('sidewalk-profile-records') || '{}');
-const app = document.querySelector('#app');
-const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-
-function nav() {
-  return `<nav class="nav"><button class="text-button brand" data-route="home"><span class="brand-mark">ϟ</span>Sidewalk</button><div class="nav-links"><button data-route="discover">Explore</button><button data-route="account">Account</button></div></nav>`;
-}
-
-function card(profile) {
-  return `<article class="card"><img src="${profile.photo}" alt="${esc(profile.name)}"><div class="card-body"><div class="avatar-heart"><div><h3>${esc(profile.name)}</h3><div class="meta">${esc(profile.major)} · Class of ${profile.year}</div></div><button class="heart" data-save="${profile.id}" aria-label="Save ${esc(profile.name)}">${state.saved.has(profile.id) ? '♥' : '♡'}</button></div><span class="availability">● ${esc(profile.availability)}</span><div>${profile.interests.map((interest) => `<span class="tag">${esc(interest)}</span>`).join('')}</div><button class="text-button profile-link" data-profile="${profile.id}">View profile →</button></div></article>`;
-}
-
-function searchBar() {
-  return `<div class="searchbar"><div class="search-field"><label>I'm looking for</label><select data-search="search">${['Anything', ...interests].map((item) => `<option ${state.search === item ? 'selected' : ''}>${item}</option>`).join('')}</select></div><div class="search-field"><label>Around</label><select data-search="around"><option>On campus</option><option>Near campus</option><option>Anywhere</option></select></div><div class="search-field"><label>When</label><select data-search="when"><option>Any time</option><option>This week</option><option>Weekday evenings</option><option>This weekend</option></select></div><button class="search-btn" data-route="discover">⌕ &nbsp; Search</button></div>`;
-}
-
-function home() {
-  return `<main class="shell"><h1>Find Northwestern students to study, play, and explore campus with.</h1><p class="lede">A student directory for study partners, coffee chats, intramurals, and more.</p>${searchBar()}<section><div class="section-head"><h2>People you could meet</h2><button class="text-button" data-route="discover">Explore everyone ↗</button></div><div class="cards">${profiles.map(card).join('')}</div></section></main>`;
-}
-
-function discover() {
-  const filtered = profiles.filter((profile) => state.search === 'Anything' || profile.interests.includes(state.search));
-  return `<main class="shell explore-shell"><div class="explore-heading"><div><p class="eyebrow">SIDEWALK / EXPLORE</p><h1>People to meet.</h1></div><p class="explore-copy">Search by major, interest, or the kind of plan you want to make this week.</p></div><div class="explore-layout"><aside class="refine panel"><h2>Refine results</h2><label>What are you looking for<select data-search="search">${['Anything', ...interests].map((item) => `<option ${state.search === item ? 'selected' : ''}>${item}</option>`).join('')}</select></label><label>Major<select><option>All majors</option><option>Computer Science</option><option>Economics</option><option>Biology</option></select></label><label>Class year<select><option>Any year</option><option>2026</option><option>2027</option></select></label></aside><section class="results"><label class="wide-search">⌕<input placeholder="Search names, interests, or majors" aria-label="Search names, interests, or majors"></label><div class="cards">${filtered.length ? filtered.map(card).join('') : '<div class="empty">No students match that interest yet. Try another option.</div>'}</div></section></div></main>`;
-}
-
-function profile(id) {
-  const item = profiles.find((profileItem) => profileItem.id === Number(id)) || profiles[0];
-  return `<main class="shell"><button class="text-button" data-route="discover">← Back to Explore</button><div class="profile-layout"><img class="profile-photo" src="${item.photo}" alt="${esc(item.name)}"><div><p class="eyebrow">NORTHWESTERN UNIVERSITY</p><h1>${esc(item.name)}</h1><p class="lede">${esc(item.major)} · Class of ${item.year}</p><p class="bio">${esc(item.bio)}</p><span class="availability">● ${esc(item.availability)}</span><div class="profile-actions"><button class="primary">Let's connect</button><button class="secondary" data-save="${item.id}">${state.saved.has(item.id) ? '♥ Saved' : '♡ Save profile'}</button></div><h3>Interests</h3><div>${item.interests.map((interest) => `<span class="tag">${esc(interest)}</span>`).join('')}</div></div></div></main>`;
-}
-
-function account() {
-  const saved = profiles.filter((profileItem) => state.saved.has(profileItem.id));
-  if (!state.sessionEmail) return `<main class="shell"><h1>Log in to continue.</h1><p class="lede">Enter your email and we’ll check whether you already have a Sidewalk profile.</p><div class="panel login-panel"><label>Email<input id="login-email" type="email" placeholder="you@northwestern.edu" required></label><button class="primary" data-login>Log in</button></div></main>`;
-  const profile = profileRecords[state.sessionEmail];
-  return `<main class="shell"><h1>Your account.</h1><p class="lede">Manage your profile and the people you want to come back to.</p><div class="account-grid"><div class="account-menu"><button class="${state.accountTab === 'profile' ? 'active' : ''}" data-account="profile">Profile</button><button class="${state.accountTab === 'saved' ? 'active' : ''}" data-account="saved">Saved</button><button data-route="edit">Edit profile</button><button data-logout>Log out</button></div><div>${state.accountTab === 'saved' ? `<h2>Saved profiles</h2><div class="cards saved-cards">${saved.map(card).join('') || '<div class="empty">Profiles you save will appear here.</div>'}</div>` : `<div class="panel"><h2>${esc(profile?.name || 'Your profile')}</h2><p class="meta">${esc(profile?.major || 'Northwestern student')} · Class of ${esc(profile?.year || '')}</p><p class="bio">${esc(profile?.bio || 'Your saved profile is ready to reuse.')}</p><button class="primary" data-route="discover">Explore students</button></div>`}</div></div></main>`;
-}
-
-function edit() {
-  const existing = profileRecords[state.sessionEmail] || {};
-  return `<main class="shell"><h1>${existing.name ? 'Edit your profile.' : 'Create your profile.'}</h1><p class="lede">Choose structured interests so other students can find you through the search filters.</p><div class="panel edit-panel"><div class="form"><label>Email<input id="profile-email" type="email" value="${esc(state.pendingEmail || state.sessionEmail)}" required></label><label>Name<input id="profile-name" value="${esc(existing.name || 'Pramit Goel')}" required></label><label>Major<input id="profile-major" value="${esc(existing.major || 'Economics')}" required></label><label>Graduation year<input id="profile-year" value="${esc(existing.year || '2027')}" required></label><label>Availability<select id="profile-availability"><option>Weekday evenings</option><option>This weekend</option><option>Flexible</option></select></label><label class="full">A little about you<textarea id="profile-bio">${esc(existing.bio || 'Looking for people to study, explore campus, and try new places with.')}</textarea></label><div class="full"><label>Interests</label><div class="interest-list">${interests.map((interest) => `<button class="interest ${state.selectedInterests.includes(interest) ? 'selected' : ''}" data-interest="${esc(interest)}">${esc(interest)}</button>`).join('')}</div></div><button class="primary" data-save-profile>Save profile</button></div></div></main>`;
-}
-
-function render(route = location.hash.slice(1) || 'home') {
-  const content = route === 'discover' ? discover() : route === 'account' ? account() : route === 'edit' ? edit() : route.startsWith('profile/') ? profile(route.split('/')[1]) : home();
-  app.innerHTML = nav() + content;
-}
-
-document.addEventListener('click', (event) => {
-  const route = event.target.closest('[data-route]');
-  if (route) { location.hash = route.dataset.route; return; }
-  const loginButton = event.target.closest('[data-login]');
-  if (loginButton) {
-    const email = document.querySelector('#login-email').value.trim().toLowerCase();
-    if (!email) return;
-    state.sessionEmail = email;
-    sessionStorage.setItem('sidewalk-session-email', email);
-    state.pendingEmail = email;
-    location.hash = profileRecords[email] ? 'discover' : 'edit';
-    return;
-  }
-  const saveProfileButton = event.target.closest('[data-save-profile]');
-  if (saveProfileButton) {
-    const email = document.querySelector('#profile-email').value.trim().toLowerCase();
-    profileRecords[email] = {
-      name: document.querySelector('#profile-name').value.trim(),
-      major: document.querySelector('#profile-major').value.trim(),
-      year: document.querySelector('#profile-year').value.trim(),
-      availability: document.querySelector('#profile-availability').value,
-      bio: document.querySelector('#profile-bio').value.trim(),
-    };
-    localStorage.setItem('sidewalk-profile-records', JSON.stringify(profileRecords));
-    state.sessionEmail = email;
-    sessionStorage.setItem('sidewalk-session-email', email);
-    state.pendingEmail = '';
-    location.hash = 'discover';
-    return;
-  }
-  const logoutButton = event.target.closest('[data-logout]');
-  if (logoutButton) {
-    state.sessionEmail = '';
-    sessionStorage.removeItem('sidewalk-session-email');
-    location.hash = 'account';
-    return;
-  }
-  const profileButton = event.target.closest('[data-profile]');
-  if (profileButton) { location.hash = `profile/${profileButton.dataset.profile}`; return; }
-  const saveButton = event.target.closest('[data-save]');
-  if (saveButton) { const id = Number(saveButton.dataset.save); state.saved.has(id) ? state.saved.delete(id) : state.saved.add(id); render(); return; }
-  const accountButton = event.target.closest('[data-account]');
-  if (accountButton) { state.accountTab = accountButton.dataset.account; render('account'); return; }
-  const interestButton = event.target.closest('[data-interest]');
-  if (interestButton) { const interest = interestButton.dataset.interest; state.selectedInterests = state.selectedInterests.includes(interest) ? state.selectedInterests.filter((item) => item !== interest) : [...state.selectedInterests, interest]; render('edit'); }
-});
-
-document.addEventListener('change', (event) => {
-  if (event.target.dataset.search) { state[event.target.dataset.search] = event.target.value; if (location.hash === '#discover') render('discover'); }
-});
-
-window.addEventListener('hashchange', () => render());
-render();
