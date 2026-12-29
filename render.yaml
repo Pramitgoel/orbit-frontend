@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: orbit-disc-app
+    name: sidewalk-disc-app
     runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist

@@ -21,8 +21,8 @@ const examplePeople = [
 function Assignment3NavBar({ session }) {
   return (
     <header className="site-header">
-      <Link className="brand" to="/assignment-3" aria-label="Orbit home">
-        Orbit <span className="brand-mark" aria-hidden="true" />
+      <Link className="brand" to="/assignment-3" aria-label="Sidewalk home">
+        Sidewalk <span className="brand-mark" aria-hidden="true" />
       </Link>
       <nav className="main-nav" aria-label="Assignment 3 navigation">
         <Link className="active" to="/assignment-3">Home</Link>
@@ -40,8 +40,8 @@ function ExampleProfileCard({ person, cardClass, saved, onSave }) {
     onSave(person.id)
   }
   return (
-    <article className={`orbit-card ${cardClass} assignment3-profile-card`}>
-      <div className="orbit-card-top">
+    <article className={`sidewalk-card ${cardClass} assignment3-profile-card`}>
+      <div className="sidewalk-card-top">
         <small>{person.year}</small>
         <strong>{person.initials}</strong>
       </div>
@@ -52,7 +52,7 @@ function ExampleProfileCard({ person, cardClass, saved, onSave }) {
       >
         {saved ? '★' : '☆'}
       </button>
-      <div className="orbit-card-info">
+      <div className="sidewalk-card-info">
         <b>{person.name}</b>
         <span>{person.major}</span>
         <div>
@@ -93,7 +93,7 @@ function Assignment3Footer() {
     <footer className="site-footer">
       <div>
         <Link className="brand footer-brand" to="/assignment-3">
-          Orbit <span className="brand-mark" aria-hidden="true" />
+          Sidewalk <span className="brand-mark" aria-hidden="true" />
         </Link>
       </div>
       <p>
@@ -104,7 +104,7 @@ function Assignment3Footer() {
 }
 export default function Assignment3Page({ session }) {
   const [savedPeople, setSavedPeople] = useState(() => {
-    const oldSavedPeople = localStorage.getItem('orbit-assignment-3-saved')
+    const oldSavedPeople = localStorage.getItem('sidewalk-assignment-3-saved')
     if (oldSavedPeople) {
       return JSON.parse(oldSavedPeople)
     }
@@ -112,7 +112,7 @@ export default function Assignment3Page({ session }) {
   })
   useEffect(() => {
     localStorage.setItem(
-      'orbit-assignment-3-saved',
+      'sidewalk-assignment-3-saved',
       JSON.stringify(savedPeople),
     )
   }, [savedPeople])
@@ -143,28 +143,28 @@ export default function Assignment3Page({ session }) {
               Find your people
             </Link>
           </div>
-          <div className="orbit-cards" aria-label="Example Orbit profile cards">
+          <div className="sidewalk-cards" aria-label="Example Sidewalk profile cards">
             <img
-              className="orbit-photo orbit-photo-one"
+              className="sidewalk-photo sidewalk-photo-one"
               src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=500&q=80"
               alt="A group of college students spending time together in a library"
             />
             <img
-              className="orbit-photo orbit-photo-two"
+              className="sidewalk-photo sidewalk-photo-two"
               src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=500&q=80"
               alt="Rows of bookshelves inside a university library"
             />
-            <div className="orbit-ring orbit-ring-one" aria-hidden="true" />
-            <div className="orbit-ring orbit-ring-two" aria-hidden="true" />
+            <div className="sidewalk-ring sidewalk-ring-one" aria-hidden="true" />
+            <div className="sidewalk-ring sidewalk-ring-two" aria-hidden="true" />
             <ExampleProfileCard
               person={examplePeople[0]}
-              cardClass="orbit-card-one"
+              cardClass="sidewalk-card-one"
               saved={savedPeople.includes(examplePeople[0].id)}
               onSave={savePerson}
             />
             <ExampleProfileCard
               person={examplePeople[1]}
-              cardClass="orbit-card-two"
+              cardClass="sidewalk-card-two"
               saved={savedPeople.includes(examplePeople[1].id)}
               onSave={savePerson}
             />

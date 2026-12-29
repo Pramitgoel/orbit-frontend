@@ -75,7 +75,7 @@ function NavBar({ session }) {
   return (
     <header className="site-header">
       <Link className="brand" to="/">
-        <span>Orbit</span><span className="brand-mark" aria-hidden="true" />
+        <span>Sidewalk</span><span className="brand-mark" aria-hidden="true" />
       </Link>
       <nav className="main-nav" aria-label="Primary navigation">
         <NavLink to="/" className={({ isActive }) => isActive ? 'active' : ''}>Home</NavLink>
@@ -114,7 +114,7 @@ function PersonCard({ person, saved, onToggleSave }) {
   )
 }
 function LoadingState() {
-  return <div className="loading-state"><span className="spinner" />Waking up the Orbit server…</div>
+  return <div className="loading-state"><span className="spinner" />Waking up the Sidewalk server…</div>
 }
 function ProfileRequiredRoute({ session, authReady, people, peopleLoading, children }) {
   if (!authReady || (session && peopleLoading)) {
@@ -169,7 +169,7 @@ function LoginPage() {
   }
   return (
     <main className="form-page page-width">
-      <div className="eyebrow">Orbit login</div>
+      <div className="eyebrow">Sidewalk login</div>
       <h1>Log in to find your people.</h1>
       <p className="page-intro">Create a small account so the directory is not open to everyone.</p>
       <form className="profile-form" onSubmit={login}>
@@ -323,7 +323,7 @@ function CreateProfilePage({ onPersonCreated, session, authReady, people, people
       <main className="form-page page-width">
         <div className="eyebrow">Login required</div>
         <h1>Log in before creating a profile.</h1>
-        <p className="page-intro">Create a small account first so you can add and manage your Orbit profile.</p>
+        <p className="page-intro">Create a small account first so you can add and manage your Sidewalk profile.</p>
         <div className="message-card profile-access-card">
           <strong>Your profile will be saved to the shared directory after you log in.</strong>
           <p><Link className="text-link" to="/login">Log in to continue →</Link></p>
@@ -336,9 +336,9 @@ function CreateProfilePage({ onPersonCreated, session, authReady, people, people
   if (existingProfile) {
     return (
       <main className="form-page page-width">
-        <div className="eyebrow">Your orbit profile</div>
+      <div className="eyebrow">Your Sidewalk profile</div>
         <h1>You already have a profile.</h1>
-        <p className="page-intro">Each account can have one Orbit profile. Update your existing profile instead.</p>
+        <p className="page-intro">Each account can have one Sidewalk profile. Update your existing profile instead.</p>
         <Link className="button-link" to={`/people/${existingProfile.id}`}>View your profile</Link>
       </main>
     )
@@ -349,7 +349,7 @@ function CreateProfilePage({ onPersonCreated, session, authReady, people, people
   }
   return (
     <main className="form-page page-width">
-      <div className="eyebrow">Add yourself to the orbit</div>
+      <div className="eyebrow">Add yourself to Sidewalk</div>
       <h1>Create your profile.</h1>
       <p className="page-intro">Share a few details so other Wildcats know what you are into.</p>
       <ProfileForm buttonText="Create profile" onFinished={finishCreating} session={session} />
@@ -390,7 +390,7 @@ function EditProfilePage({ people, onPersonUpdated, session }) {
   if (profileError) return <main className="form-page page-width"><div className="message-card"><strong>Could not load this profile.</strong><p>{profileError}</p></div></main>
   return (
     <main className="form-page page-width">
-      <div className="eyebrow">Update your orbit profile</div>
+      <div className="eyebrow">Update your Sidewalk profile</div>
       <h1>Edit {person.firstName}&apos;s profile.</h1>
       <ProfileForm oldPerson={person} buttonText="Save changes" onFinished={finishEditing} session={session} />
     </main>
@@ -454,7 +454,7 @@ function DiscoverPage({ people, loading, error, savedIds, onToggleSave, session 
             ))}
           </div>
         </>}
-        {!loading && !error && filteredPeople.length === 0 && <div className="empty-state"><span>◌</span><h3>{people.length === 0 ? 'No profiles are available yet.' : 'No one in that orbit yet.'}</h3><p>{people.length === 0 ? 'Create a profile to be the first person here.' : 'Try a different search or major.'}</p></div>}
+        {!loading && !error && filteredPeople.length === 0 && <div className="empty-state"><span>◌</span><h3>{people.length === 0 ? 'No profiles are available yet.' : 'No one in Sidewalk yet.'}</h3><p>{people.length === 0 ? 'Create a profile to be the first person here.' : 'Try a different search or major.'}</p></div>}
       </section>
     </main>
   )
@@ -471,28 +471,28 @@ function LandingPage() {
           <span>✳</span> Same campus. New connections. All Wildcats welcome.
         </div>
       </section>
-      <div className="orbit-cards" aria-label="Example Orbit profile cards">
-        <img className="orbit-photo orbit-photo-one" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=500&q=80" alt="A group of college students spending time together in a library" />
-        <img className="orbit-photo orbit-photo-two" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=500&q=80" alt="Rows of bookshelves inside a university library" />
-        <div className="orbit-ring orbit-ring-one" />
-        <div className="orbit-ring orbit-ring-two" />
-        <div className="orbit-card orbit-card-one">
-          <div className="orbit-card-top">
+      <div className="sidewalk-cards" aria-label="Example Sidewalk profile cards">
+        <img className="sidewalk-photo sidewalk-photo-one" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=500&q=80" alt="A group of college students spending time together in a library" />
+        <img className="sidewalk-photo sidewalk-photo-two" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=500&q=80" alt="Rows of bookshelves inside a university library" />
+        <div className="sidewalk-ring sidewalk-ring-one" />
+        <div className="sidewalk-ring sidewalk-ring-two" />
+        <div className="sidewalk-card sidewalk-card-one">
+          <div className="sidewalk-card-top">
             <small>Northwestern · 2029</small>
             <strong>MC</strong>
           </div>
-          <div className="orbit-card-info">
+          <div className="sidewalk-card-info">
             <b>Maya Chen</b>
             <span>Economics + Data Science</span>
             <div><i>Coffee</i><i>Music</i></div>
           </div>
         </div>
-        <div className="orbit-card orbit-card-two">
-          <div className="orbit-card-top">
+        <div className="sidewalk-card sidewalk-card-two">
+          <div className="sidewalk-card-top">
             <small>Northwestern · 2027</small>
             <strong>JL</strong>
           </div>
-          <div className="orbit-card-info">
+          <div className="sidewalk-card-info">
             <b>Jordan Lee</b>
             <span>Computer Science</span>
             <div><i>Figma</i><i>Music</i></div>
@@ -553,7 +553,7 @@ function ProfilePage({ people, savedIds, onToggleSave, onPersonDeleted }) {
     loadOnePerson()
   }, [id, people])
   async function deleteThisPerson() {
-    const reallyDelete = window.confirm('Delete this profile from the shared Orbit directory?')
+    const reallyDelete = window.confirm('Delete this profile from the shared Sidewalk directory?')
     if (!reallyDelete) return
     setDeleting(true)
     try {
@@ -589,7 +589,7 @@ function ProfilePage({ people, savedIds, onToggleSave, onPersonDeleted }) {
           <span className="profile-availability"><i />{person.availability || 'Open to new connections'}</span>
         </div>
         <div className="profile-copy">
-          <div className="eyebrow">A new face in your orbit</div>
+          <div className="eyebrow">A new face on Sidewalk</div>
           <h1>{person.firstName} {person.lastName}</h1>
           <p className="profile-subtitle">{person.major} · Class of {person.graduationYear}</p>
           <div className="profile-actions">
@@ -638,7 +638,7 @@ function SavedPage({ people, savedIds, onToggleSave }) {
       ) : (
         <div className="empty-state large-empty">
           <span>☆</span>
-          <h3>Your orbit is empty for now.</h3>
+          <h3>Your Sidewalk is empty for now.</h3>
           <p>Save a profile from Discover and it will show up here.</p>
           <Link className="text-link" to="/discover">Go meet some people →</Link>
         </div>
@@ -651,7 +651,7 @@ function AboutPage() {
     <main className="page-width about-page">
       <div className="eyebrow">A student-built project</div>
       <h1>Connection does not have to feel like networking.</h1>
-      <p className="page-intro">Orbit is a small experiment in making campus feel a little less anonymous. It is designed around curiosity instead of a feed: notice something, save a person, start a conversation.</p>
+      <p className="page-intro">Sidewalk is a small experiment in making campus feel a little less anonymous. It is designed around curiosity instead of a feed: notice something, save a person, start a conversation.</p>
       <div className="about-grid">
         <div>
           <span className="about-number">01</span>
@@ -679,7 +679,7 @@ function AccountPage({ session, authReady, people }) {
   if (!session) {
     return (
       <main className="page-width account-page">
-        <div className="eyebrow">Your Orbit account</div>
+        <div className="eyebrow">Your Sidewalk account</div>
         <h1>Your account, all in one place.</h1>
         <p className="page-intro">Log in to manage your account and profile.</p>
         <Link className="button-link" to="/login">Log in</Link>
@@ -693,8 +693,8 @@ function AccountPage({ session, authReady, people }) {
   }
   return (
     <main className="page-width account-page">
-      <div className="eyebrow">Your Orbit account</div>
-      <h1>{profile ? 'Welcome back.' : 'Create your profile to enter Orbit.'}</h1>
+      <div className="eyebrow">Your Sidewalk account</div>
+      <h1>{profile ? 'Welcome back.' : 'Create your profile to enter Sidewalk.'}</h1>
       <section className="account-card" aria-label="Account details">
         <div className="account-avatar">{session.user.email?.[0]?.toUpperCase() || 'O'}</div>
         <div className="account-details">
@@ -725,7 +725,7 @@ function App() {
   const [error, setError] = useState('')
   const [session, setSession] = useState(null)
   const [authReady, setAuthReady] = useState(false)
-  const [savedIds, setSavedIds] = useState(() => JSON.parse(localStorage.getItem('orbit-saved') || '[]'))
+  const [savedIds, setSavedIds] = useState(() => JSON.parse(localStorage.getItem('sidewalk-saved') || '[]'))
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session)
@@ -774,7 +774,7 @@ function App() {
     return () => { ignore = true }
   }, [session])
   useEffect(() => {
-    localStorage.setItem('orbit-saved', JSON.stringify(savedIds))
+    localStorage.setItem('sidewalk-saved', JSON.stringify(savedIds))
   }, [savedIds])
   function toggleSave(id) {
     setSavedIds((current) => current.includes(id) ? current.filter((savedId) => savedId !== id) : [...current, id])
@@ -810,7 +810,7 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <footer className="site-footer">
-        <Link className="brand" to="/">Orbit <span className="brand-mark" aria-hidden="true" /></Link>
+        <Link className="brand" to="/">Sidewalk <span className="brand-mark" aria-hidden="true" /></Link>
         <p>Made for the Northwestern community</p>
       </footer>
     </div>

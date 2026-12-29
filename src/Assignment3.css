@@ -171,11 +171,11 @@
   font-size: 11px;
 }
 .assignment3-page .micro-copy span,
-.assignment3-page .orbit-note span {
+.assignment3-page .sidewalk-note span {
   color: var(--assignment-pink);
   font-size: 19px;
 }
-.assignment3-page .orbit-cards {
+.assignment3-page .sidewalk-cards {
   position: relative;
   min-height: 320px;
   top: auto;
@@ -184,26 +184,26 @@
   height: auto;
   transform: none;
 }
-.assignment3-page .orbit-ring {
+.assignment3-page .sidewalk-ring {
   position: absolute;
   border: 1px solid #e5e0dc;
   border-radius: 50%;
 }
-.assignment3-page .orbit-ring-one {
+.assignment3-page .sidewalk-ring-one {
   top: 4%;
   right: 1%;
   width: 90%;
   height: 70%;
   transform: rotate(-18deg);
 }
-.assignment3-page .orbit-ring-two {
+.assignment3-page .sidewalk-ring-two {
   top: 20%;
   right: 10%;
   width: 75%;
   height: 65%;
   transform: rotate(22deg);
 }
-.assignment3-page .orbit-photo {
+.assignment3-page .sidewalk-photo {
   position: absolute;
   z-index: 4;
   width: 94px;
@@ -214,17 +214,17 @@
   box-shadow: 0 10px 22px #34204d24;
   filter: saturate(.75);
 }
-.assignment3-page .orbit-photo-one {
+.assignment3-page .sidewalk-photo-one {
   top: 7%;
   right: 1%;
   transform: rotate(7deg);
 }
-.assignment3-page .orbit-photo-two {
+.assignment3-page .sidewalk-photo-two {
   bottom: 4%;
   left: 8%;
   transform: rotate(-8deg);
 }
-.assignment3-page .orbit-card {
+.assignment3-page .sidewalk-card {
   position: absolute;
   z-index: 1;
   display: flex;
@@ -237,38 +237,38 @@
   border-radius: 16px;
   box-shadow: 0 18px 32px #34204d18;
 }
-.assignment3-page .orbit-card-one {
+.assignment3-page .sidewalk-card-one {
   top: 22px;
   left: 12%;
   background: linear-gradient(135deg, #eadcf7, #ef9b85);
   transform: rotate(-8deg);
 }
-.assignment3-page .orbit-card-two {
+.assignment3-page .sidewalk-card-two {
   top: 120px;
   right: 9%;
   background: linear-gradient(135deg, #dcebdc, #b6d4ba);
   transform: rotate(8deg);
 }
-.assignment3-page .orbit-card-top {
+.assignment3-page .sidewalk-card-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   height: 92px;
   padding: 14px 16px;
 }
-.assignment3-page .orbit-card-top small {
+.assignment3-page .sidewalk-card-top small {
   color: #34204d9c;
   font-size: 8px;
   letter-spacing: .05em;
 }
-.assignment3-page .orbit-card-top strong {
+.assignment3-page .sidewalk-card-top strong {
   color: #34204d70;
   font-family: Georgia, serif;
   font-size: 36px;
   font-weight: 400;
   letter-spacing: -.08em;
 }
-.assignment3-page .orbit-card-info {
+.assignment3-page .sidewalk-card-info {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -277,20 +277,20 @@
   padding: 14px 16px;
   background: #faf8f4e8;
 }
-.assignment3-page .orbit-card-info b {
+.assignment3-page .sidewalk-card-info b {
   font-size: 16px;
   letter-spacing: -.03em;
 }
-.assignment3-page .orbit-card-info span {
+.assignment3-page .sidewalk-card-info span {
   color: var(--assignment-gray);
   font-size: 9px;
 }
-.assignment3-page .orbit-card-info div {
+.assignment3-page .sidewalk-card-info div {
   display: flex;
   gap: 5px;
   margin-top: auto;
 }
-.assignment3-page .orbit-card-info i {
+.assignment3-page .sidewalk-card-info i {
   padding: 4px 8px;
   border-radius: 6px;
   color: var(--assignment-purple);
@@ -320,7 +320,7 @@
   color: var(--assignment-cream);
   background: var(--assignment-pink);
 }
-.assignment3-page .orbit-star {
+.assignment3-page .sidewalk-star {
   position: absolute;
   z-index: 2;
   top: 8px;
@@ -329,7 +329,7 @@
   font-size: 70px;
   line-height: 1;
 }
-.assignment3-page .orbit-note {
+.assignment3-page .sidewalk-note {
   position: absolute;
   z-index: 3;
   right: 7%;
@@ -421,7 +421,7 @@
     grid-template-columns: 1fr;
     min-height: auto;
   }
-  .assignment3-page .orbit-cards {
+  .assignment3-page .sidewalk-cards {
     min-height: 330px;
   }
   .assignment3-page .site-footer {
@@ -444,21 +444,21 @@
   .assignment3-page .step-grid {
     grid-template-columns: 1fr;
   }
-  .assignment3-page .orbit-card {
+  .assignment3-page .sidewalk-card {
     width: 190px;
   }
-  .assignment3-page .orbit-card-two {
+  .assignment3-page .sidewalk-card-two {
     right: 0;
   }
-  .assignment3-page .orbit-photo {
+  .assignment3-page .sidewalk-photo {
     width: 74px;
     height: 74px;
   }
-  .assignment3-page .orbit-photo-one {
+  .assignment3-page .sidewalk-photo-one {
     top: 12%;
     right: -4px;
   }
-  .assignment3-page .orbit-photo-two {
+  .assignment3-page .sidewalk-photo-two {
     bottom: 6%;
     left: -2px;
   }

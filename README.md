@@ -1,12 +1,12 @@
-# Orbit
+# Sidewalk
 
-Orbit is a social connections website for Northwestern students where they can create a profile and find other people who have similar interests, majors, or activities.
+Sidewalk is a social connections website for Northwestern students where they can create a profile and find other people who have similar interests, majors, or activities.
 
-This is the React frontend for the Orbit DISC assignments. It contains the final website, routing, API requests, profile management, and Supabase login.
+This is the React frontend for the Sidewalk DISC assignments. It contains the final website, routing, API requests, profile management, and Supabase login.
 
 ## What the website includes
 
-- A home page explaining the Orbit idea
+- A home page explaining the Sidewalk idea
 - A Discover page with student profiles
 - Search and interest filters
 - A page for creating a profile
@@ -16,7 +16,7 @@ This is the React frontend for the Orbit DISC assignments. It contains the final
 - A login and account creation page
 - An About page
 
-The Discover page gets its profile data from the Orbit backend API instead of only using hard-coded information.
+The Discover page gets its profile data from the Sidewalk backend API instead of only using hard-coded information.
 
 ## How I built it
 
