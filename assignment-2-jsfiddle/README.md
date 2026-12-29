@@ -6,7 +6,7 @@ This is the self-contained browser demo for the Sidewalk assignment. It has no b
 2. Paste the entire contents of `styles.css` into the CSS panel. It is extracted directly from the local Sidewalk page.
 3. Paste the entire contents of `script.js` into the JavaScript panel. It is the matching page JavaScript.
 
-This is now a direct HTML/CSS/JavaScript split of `/Users/pramitgoel/Documents/Codex/sidewalk-site.html`, so the layout, typography, spacing, cards, filters, account page, and profile flow match the local page. The three campus-place images use local `sidewalk-assets/...` paths; JSFiddle cannot read files from your Mac, so upload those images to a public host and replace those three `src` values if you want those thumbnails to appear there too.
+This is now a direct HTML/CSS/JavaScript split of `/Users/pramitgoel/Documents/Codex/sidewalk-site.html`, so the layout, typography, spacing, cards, filters, account page, and profile flow match the local page. The three campus-place images are included in `assets/` and the HTML uses public GitHub URLs, so they also load inside JSFiddle.
 
 The updated JSFiddle flow is:
 
