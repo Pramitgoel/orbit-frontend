@@ -116,6 +116,15 @@ function PersonCard({ person, saved, onToggleSave }) {
 function LoadingState() {
   return <div className="loading-state"><span className="spinner" />Waking up the Orbit server…</div>
 }
+function ProfileRequiredRoute({ session, authReady, people, peopleLoading, children }) {
+  if (!authReady || (session && peopleLoading)) {
+    return <main className="page-width account-page"><LoadingState /></main>
+  }
+  if (!session) return <Navigate to="/login" replace />
+  const profile = people.find((person) => person.authUserId === session.user.id || person.email === session.user.email)
+  if (!profile) return <Navigate to="/create" replace />
+  return children
+}
 function LoginPage() {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
@@ -685,7 +694,7 @@ function AccountPage({ session, authReady, people }) {
   return (
     <main className="page-width account-page">
       <div className="eyebrow">Your Orbit account</div>
-      <h1>Welcome back.</h1>
+      <h1>{profile ? 'Welcome back.' : 'Create your profile to enter Orbit.'}</h1>
       <section className="account-card" aria-label="Account details">
         <div className="account-avatar">{session.user.email?.[0]?.toUpperCase() || 'O'}</div>
         <div className="account-details">
@@ -696,9 +705,9 @@ function AccountPage({ session, authReady, people }) {
       </section>
       <section className="account-card account-profile-card">
         <div>
-          <span className="account-label">Your profile</span>
-          <h2>{profile ? `${profile.firstName} ${profile.lastName}` : 'No profile yet'}</h2>
-          <p>{profile ? profile.major || 'Northwestern student' : 'Create one profile to join the Orbit directory.'}</p>
+          <span className="account-label">{profile ? 'Your profile' : 'Profile preview'}</span>
+          <h2>{profile ? `${profile.firstName} ${profile.lastName}` : 'Your profile will appear here'}</h2>
+          <p>{profile ? profile.major || 'Northwestern student' : 'Add your name, major, availability, photo, and interests. Your profile is required before you can enter Discover.'}</p>
         </div>
         {profile ? (
           <Link className="button-link account-action" to={`/people/${profile.id}`}>View profile</Link>
@@ -793,7 +802,7 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={authReady && session ? <Navigate to="/discover" replace /> : <LoginPage />} />
         <Route path="/account" element={<AccountPage session={session} authReady={authReady} people={people} />} />
-        <Route path="/discover" element={<DiscoverPage people={people} loading={!authReady || loading} error={error} savedIds={savedIds} onToggleSave={toggleSave} session={session} />} />
+        <Route path="/discover" element={<ProfileRequiredRoute session={session} authReady={authReady} people={people} peopleLoading={loading}><DiscoverPage people={people} loading={!authReady || loading} error={error} savedIds={savedIds} onToggleSave={toggleSave} session={session} /></ProfileRequiredRoute>} />
         <Route path="/create" element={<CreateProfilePage onPersonCreated={addPersonToDirectory} session={session} authReady={authReady} people={people} peopleLoading={!authReady || loading} />} />
         <Route path="/people/:id" element={<ProfilePage people={people} savedIds={savedIds} onToggleSave={toggleSave} onPersonDeleted={removePersonFromDirectory} />} />
         <Route path="/people/:id/edit" element={<EditProfilePage people={people} onPersonUpdated={replacePersonInDirectory} session={session} />} />
